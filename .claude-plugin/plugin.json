@@ -1,6 +1,6 @@
 {
   "name": "viralkey",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
   "author": {
     "name": "Viralkey",
