@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "viralkey",
+  "displayName": "Viralkey",
+  "version": "1.0.0",
+  "description": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List available Viralkey image and video models and recommend one for a product promo",
+    "Estimate credits and generate a 16:9 product showcase image with Viralkey",
+    "Check my recent Viralkey generations and retrieve the finished asset link"
+  ],
+  "author": {
+    "name": "Viralkey",
+    "url": "https://viralkey.ai"
+  },
+  "homepage": "https://viralkey.ai",
+  "repository": "https://github.com/Twin-sk/viralkey-plugin"
+}

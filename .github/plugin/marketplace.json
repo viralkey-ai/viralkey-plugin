@@ -1,0 +1,23 @@
+{
+  "name": "viralkey-plugins",
+  "plugins": [
+    {
+      "name": "viralkey",
+      "source": "./",
+      "description": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Viralkey",
+        "url": "https://viralkey.ai"
+      },
+      "homepage": "https://viralkey.ai",
+      "keywords": [
+        "viralkey",
+        "ai-image",
+        "ai-video",
+        "media-generation",
+        "mcp"
+      ]
+    }
+  ]
+}
