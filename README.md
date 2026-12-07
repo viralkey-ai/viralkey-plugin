@@ -1,38 +1,44 @@
-# Viralkey Plugin
+# Viralkey Plugin & Skills
 
-Official AI Agent plugin for [Viralkey](https://viralkey.ai) (`SPARKLING LAKE TECHNOLOGIES LLC`). Connect your AI coding assistant to your Viralkey account via Remote MCP (`https://mcp.viralkey.ai/mcp`) to discover image/video models, estimate credit costs, generate AI images and videos, and retrieve finished media assets.
+Official AI Agent plugin and thin-shell skills for [Viralkey](https://viralkey.ai) (`SPARKLING LAKE TECHNOLOGIES LLC`). Connect any MCP client or coding agent via **Remote MCP** (`https://mcp.viralkey.ai/mcp`) and optional **Viralkey CLI** (`viralkey` / `vk`) to generate images, videos, music MVs, brand ads, memes, hook+UI demos, product shoots, video covers, and remixes.
 
-Works across **Cursor**, **Google Antigravity**, **GitHub Copilot**, **ZCode**, **Claude Code**, and **OpenAI Codex**.
+Compatible with **Cursor**, **Google Antigravity**, **GitHub Copilot**, **ZCode**, **Claude Code**, **OpenAI Codex**, **Claude**, and **ChatGPT**.
 
-## Features & Included Components
+## Included Skills (9 Thin Routing Skills)
 
-- **Remote MCP Server** (`https://mcp.viralkey.ai/mcp`, Streamable HTTP + OAuth 2.0 PKCE `S256` + CIMD)
-  - `list_models` — List available Viralkey image and video models (`readOnly`)
-  - `get_model_schema` — Inspect exact input parameters, modes, aspect ratios, and reference constraints (`readOnly`)
-  - `get_account` — Read available, held, and total credits in your Viralkey wallet (`readOnly`)
-  - `estimate_generation` — Validate inputs and calculate current credit cost and `revision` without reserving credits (`readOnly`)
-  - `generate_image` — Submit an image generation job using your existing Viralkey credits (`request_id` idempotent)
-  - `generate_video` — Submit a video generation job using your existing Viralkey credits (`request_id` idempotent)
-  - `get_generation` — Poll an existing run by `run_id` (`readOnly`)
-  - `list_generations` — Browse your recent model runs (`readOnly`)
-  - `get_asset` — Resolve an account-owned asset ID to media metadata and signed delivery URLs (`readOnly`)
-- **Agent Skill** (`skills/viralkey-media/SKILL.md`) — Guides the agent to inspect model schemas dynamically, report credit estimates before generating, preserve idempotent `request_id` / `run_id` identities on timeouts, and never leak OAuth bearer tokens to media URLs.
+All creative prompt recipes, brand/ad templates, and multi-stage studio workflows remain securely on Viralkey's backend. These open-source skills strictly handle intent routing, input collection, CLI/MCP invocation, and billing idempotency.
 
-## Installation
+| Skill | Use For | Execution Mode |
+|---|---|---|
+| [`viralkey-media`](./skills/viralkey-media/SKILL.md) | Direct image & video generation across Viralkey's live model catalog | Remote MCP / CLI (`generate`) |
+| [`viralkey-music-mv`](./skills/viralkey-music-mv/SKILL.md) | Full music videos (MV) from an uploaded song or newly generated track | Cloud Studio (`mode: music`) |
+| [`viralkey-marketing`](./skills/viralkey-marketing/SKILL.md) | Website brand analysis + multi-shot commercial video ads | Brand API + Cloud Studio (`mode: marketing`) |
+| [`viralkey-meme`](./skills/viralkey-meme/SKILL.md) | Brand-native green-screen meme vertical videos & static meme cards | Cloud Studio (`mode: meme-post`) |
+| [`viralkey-hook-demo`](./skills/viralkey-hook-demo/SKILL.md) | Vertical 9:16 hook + real owned product UI demo videos | Cloud Studio (`mode: hook-demo`) |
+| [`viralkey-product-shoot`](./skills/viralkey-product-shoot/SKILL.md) | Commercial physical product photography via backend prompt enhancement | Cloud Studio / Studio Tools (`product-shoot`) |
+| [`viralkey-video-cover`](./skills/viralkey-video-cover/SKILL.md) | Truthful high-CTR YouTube thumbnails & vertical video covers | Cloud Studio (`mode: video-cover`) |
+| [`viralkey-video-remix`](./skills/viralkey-video-remix/SKILL.md) | Reference video recreation & multi-scene original spokesperson/short dramas | Cloud Studio (`video-remix` / `original-video`) |
+| [`viralkey-social-growth`](./skills/viralkey-social-growth/SKILL.md) | 4–6 slide story carousels (`product-slideshow`) & founder commentary (`founder-react`) | Cloud Studio (`product-slideshow` / `founder-react`) |
+
+## Remote MCP Tools & Slash Prompts (`https://mcp.viralkey.ai/mcp`)
+
+- **Direct Model Primitives**: `list_models`, `get_model_schema`, `get_account`, `estimate_generation`, `generate_image`, `generate_video`, `get_generation`, `list_generations`, `get_asset`
+- **Direct Storage Upload**: `create_upload_url`, `finalize_upload` (short-lived signed PUT; no binary base64 over JSON-RPC, never sends OAuth Bearer to storage)
+- **Black-Box Studio Tools & Brands**: `list_studio_tools`, `get_studio_tool_schema`, `run_studio_tool`, `get_studio_tool_run`, `list_brands`, `analyze_brand`, `list_competitors`
+- **Cloud Studio Workflows**: `list_workflows`, `start_workflow`, `get_workflow`, `reply_workflow`
+- **Slash Prompts**: `/generate`, `/music-mv`, `/marketing-ad`, `/meme-video`, `/hook-demo`, `/product-shoot`, `/video-cover`, `/video-remix`
+
+## Install
+
+### `npx skills` (Cross-Agent)
+```bash
+npx skills add viralkey-ai/viralkey-plugin
+```
 
 ### Google Antigravity
 ```bash
 agy plugin install https://github.com/viralkey-ai/viralkey-plugin
 ```
-
-### Cursor
-Install from the Cursor Marketplace (search **Viralkey**) or add this repository as a plugin source in Cursor Settings → Plugins.
-
-### GitHub Copilot
-Add `viralkey-ai/viralkey-plugin` as a plugin marketplace repository (reads `.github/plugin/marketplace.json`).
-
-### ZCode
-Install **viralkey** from ZCode's Public Marketplace, or add `https://github.com/viralkey-ai/viralkey-plugin` under **Settings → Plugins → Personal**.
 
 ### Claude Code / OpenAI Codex
 ```bash
@@ -44,34 +50,15 @@ claude plugin install viralkey@viralkey-plugins
 codex plugin marketplace add viralkey-ai/viralkey-plugin
 ```
 
-## Authentication & Billing
+### Cursor / GitHub Copilot / ZCode
+Search **Viralkey** in Marketplace or add `https://github.com/viralkey-ai/viralkey-plugin`.
 
-1. On first use, your MCP client discovers `https://mcp.viralkey.ai/.well-known/oauth-protected-resource/mcp` and opens your browser to authorize a single scope (`viralkey:mcp`) on `https://viralkey.ai`.
-2. **No API keys or secrets are stored in this repository.**
-3. **Billing & side effects**:
-   - The plugin itself is free and open-source (MIT).
-   - `list_models`, `get_model_schema`, `get_account`, `estimate_generation`, `get_generation`, `list_generations`, and `get_asset` are read-only and consume no credits.
-   - `generate_image` and `generate_video` consume credits from your connected Viralkey wallet according to the pre-checked estimate. Subscriptions and credit top-ups are managed exclusively on [viralkey.ai](https://viralkey.ai); the MCP server cannot purchase credits, modify subscriptions, or access site admin actions.
-   - Remote generation cannot read local filesystem paths directly; upload reference images through [viralkey.ai](https://viralkey.ai) first and pass the resulting account-owned asset ID.
+## Validation
 
-## Network & External Dependencies
+```bash
+python3 scripts/validate_skills.py
+```
 
-- `https://mcp.viralkey.ai/mcp` — Remote Streamable HTTP MCP endpoint and OAuth 2.0 authorization server (`/.well-known/oauth-authorization-server`, `/oauth/authorize`, `/oauth/token`, `/oauth/revoke`).
-- `https://viralkey.ai/mcp/authorize/{request_id}` — Browser consent page using your existing Viralkey account session.
-- `https://assets.viralkey.ai` / `https://cdn.viralkey.ai` — Signed media delivery URLs returned by `get_asset`.
-- No local binaries, shell hooks, or background daemons are installed by this plugin.
+## License
 
-## Example Prompts
-
-- *"List available Viralkey image and video models and recommend one for a product promo."*
-- *"Estimate credits and generate a 16:9 product showcase image with Viralkey."*
-- *"Check my recent Viralkey generations and retrieve the finished asset link."*
-
-## Legal, Privacy & Support
-
-- **Website**: https://viralkey.ai
-- **Privacy Policy**: https://viralkey.ai/privacy
-- **Terms of Service**: https://viralkey.ai/terms
-- **Support**: support@viralkey.ai
-- **Company**: Sparkling Lake Technologies LLC
-- **License**: [MIT](./LICENSE)
+[MIT](./LICENSE) — Sparkling Lake Technologies LLC.

@@ -1,41 +1,42 @@
-# Viralkey 插件
+# Viralkey 插件与技能包
 
-[Viralkey](https://viralkey.ai)（`SPARKLING LAKE TECHNOLOGIES LLC`）官方 AI Agent 插件。通过 Remote MCP（`https://mcp.viralkey.ai/mcp`）连接你的 Viralkey 账号，让 AI 编程与创作助手直接查询图片/视频模型目录、估价、调用 AI 生成图片与视频，并获取成品素材链接。
+[Viralkey](https://viralkey.ai)（`SPARKLING LAKE TECHNOLOGIES LLC`）官方 AI Agent 插件与薄壳技能套件。通过 **Remote MCP**（`https://mcp.viralkey.ai/mcp`）和可选 **Viralkey CLI**（`viralkey` / `vk`），让 AI 助手直接完成模型生图/生视频、音乐 MV、品牌营销广告、绿幕梗图短视频、Hook+Demo 演示、商品摄影、视频封面与爆款复刻。
 
-一套配置兼容 **Cursor**、**Google Antigravity**、**GitHub Copilot**、**ZCode**、**Claude Code** 与 **OpenAI Codex**。
+一套配置兼容 **Cursor**、**Google Antigravity**、**GitHub Copilot**、**ZCode**、**Claude Code**、**OpenAI Codex**、**Claude** 与 **ChatGPT**。
 
-## 功能与包含组件
+## 包含的 9 个薄壳场景技能（零提示词暴露）
 
-- **Remote MCP 服务**（`https://mcp.viralkey.ai/mcp`，Streamable HTTP + OAuth 2.0 PKCE `S256` + CIMD）
-  - `list_models` — 查看当前可用的 Viralkey 图片与视频模型目录（只读）
-  - `get_model_schema` — 查询指定模型的准确参数、模式、画幅与参考图限制（只读）
-  - `get_account` — 查看当前 Viralkey 钱包的可用、冻结与总积分余额（只读）
-  - `estimate_generation` — 校验完整参数并返回当前积分估价与 `revision`，不建单、不扣费（只读）
-  - `generate_image` — 使用现有 Viralkey 积分提交图片生成任务（基于 `request_id` 幂等）
-  - `generate_video` — 使用现有 Viralkey 积分提交视频生成任务（基于 `request_id` 幂等）
-  - `get_generation` — 按 `run_id` 查询生成进度与交付状态（只读）
-  - `list_generations` — 分页查看近期生成记录（只读）
-  - `get_asset` — 根据账户自有 `asset_id` 获取素材元数据与签名下载链接（只读）
-- **Agent Skill**（`skills/viralkey-media/SKILL.md`）— 约束 Agent 先查动态模型 schema、生成前汇报积分估价、超时断线时沿用原 `request_id` / `run_id` 恢复任务不重复扣费，且不向媒体下载链接透传 OAuth Bearer Token。
+所有核心创作提示词、品牌/广告模板与多步工作流均严格保留在 Viralkey 服务端黑盒执行；开源技能只负责意图分诊、槽位收集、CLI/MCP 调用与财务幂等恢复。
+
+| 技能 | 适用场景 | 后端黑盒通道 |
+|---|---|---|
+| [`viralkey-media`](./skills/viralkey-media/SKILL.md) | 通用生图 / 生视频（动态查模型与实时估价） | Remote MCP / CLI (`generate`) |
+| [`viralkey-music-mv`](./skills/viralkey-music-mv/SKILL.md) | 音乐与完整 MV 制作（已有音频或生成新歌） | 云端工作室 (`mode: music`) |
+| [`viralkey-marketing`](./skills/viralkey-marketing/SKILL.md) | 品牌官网分析 + 多镜头商业广告片 | Brand API + 云端工作室 (`mode: marketing`) |
+| [`viralkey-meme`](./skills/viralkey-meme/SKILL.md) | 品牌痛点绿幕梗图短视频与静态梗图卡 | 云端工作室 (`mode: meme-post`) |
+| [`viralkey-hook-demo`](./skills/viralkey-hook-demo/SKILL.md) | 9:16 吸睛钩子 + 真实产品 UI 演示短视频 | 云端工作室 (`mode: hook-demo`) |
+| [`viralkey-product-shoot`](./skills/viralkey-product-shoot/SKILL.md) | 实物商品多模式商业摄影（后端隐藏 Prompt 增强） | 云端工作室 / Studio Tools (`product-shoot`) |
+| [`viralkey-video-cover`](./skills/viralkey-video-cover/SKILL.md) | TikTok / Reels / Shorts / YouTube 高点击封面 | 云端工作室 (`mode: video-cover`) |
+| [`viralkey-video-remix`](./skills/viralkey-video-remix/SKILL.md) | 参考爆款视频复刻与多镜头原创短剧/口播 | 云端工作室 (`video-remix` / `original-video`) |
+| [`viralkey-social-growth`](./skills/viralkey-social-growth/SKILL.md) | 4–6 页故事图文轮播与创始人热点/更新口播 | 云端工作室 (`product-slideshow` / `founder-react`) |
+
+## Remote MCP 能力总览（`https://mcp.viralkey.ai/mcp`）
+
+- **底层模型原语（9 个）**：`list_models`、`get_model_schema`、`get_account`、`estimate_generation`、`generate_image`、`generate_video`、`get_generation`、`list_generations`、`get_asset`
+- **本地文件直传（2 个）**：`create_upload_url`、`finalize_upload`（短期签名 PUT 直传存储，不走 JSON-RPC base64，绝不向存储域名透传 OAuth Bearer）
+- **黑盒增强工具与品牌（7 个）**：`list_studio_tools`、`get_studio_tool_schema`、`run_studio_tool`、`get_studio_tool_run`、`list_brands`、`analyze_brand`、`list_competitors`
+- **云端工作室工作流（4 个）**：`list_workflows`、`start_workflow`、`get_workflow`、`reply_workflow`
+- **斜杠快捷入口（8 个）**：`/generate`、`/music-mv`、`/marketing-ad`、`/meme-video`、`/hook-demo`、`/product-shoot`、`/video-cover`、`/video-remix`
 
 ## 安装方式
 
-### Google Antigravity
 ```bash
+# 跨 Agent 技能安装
+npx skills add viralkey-ai/viralkey-plugin
+
+# Google Antigravity
 agy plugin install https://github.com/viralkey-ai/viralkey-plugin
-```
 
-### Cursor
-在 Cursor Marketplace 搜索 **Viralkey** 安装，或在 Cursor Settings → Plugins 中添加本仓库地址。
-
-### GitHub Copilot
-将 `viralkey-ai/viralkey-plugin` 添加为插件市场仓库（自动读取 `.github/plugin/marketplace.json`）。
-
-### ZCode
-在 ZCode 官方 Public 插件市场搜索 **viralkey** 安装，或在 **设置 → 插件 → Personal** 中添加 `https://github.com/viralkey-ai/viralkey-plugin`。
-
-### Claude Code / OpenAI Codex
-```bash
 # Claude Code
 claude plugin marketplace add viralkey-ai/viralkey-plugin
 claude plugin install viralkey@viralkey-plugins
@@ -44,34 +45,12 @@ claude plugin install viralkey@viralkey-plugins
 codex plugin marketplace add viralkey-ai/viralkey-plugin
 ```
 
-## 鉴权与计费说明
+## 校验与防泄密门禁
 
-1. 首次使用时，MCP 客户端自动发现 `https://mcp.viralkey.ai/.well-known/oauth-protected-resource/mcp`，并在浏览器中引导你登录 `https://viralkey.ai` 完成单一权限包（`viralkey:mcp`）授权。
-2. **本仓库不包含任何 API Key、私钥或敏感配置。**
-3. **计费与副作用**：
-   - 本插件本身免费开源（MIT 协议）。
-   - `list_models`、`get_model_schema`、`get_account`、`estimate_generation`、`get_generation`、`list_generations`、`get_asset` 均为只读操作，不消耗积分。
-   - `generate_image` 与 `generate_video` 会按预估结果消耗你已授权 Viralkey 账号中的现有积分。订阅管理与积分充值仅在 [viralkey.ai](https://viralkey.ai) 官网完成，MCP 工具不会自动购买积分、修改订阅或执行站点管理操作。
-   - 远端 MCP 无法直接读取本机文件路径；如需传参考图，请先在 [viralkey.ai](https://viralkey.ai) 上传后传入账户自有 `asset_id`。
+```bash
+python3 scripts/validate_skills.py
+```
 
-## 网络访问与外部依赖
+## 开源协议
 
-- `https://mcp.viralkey.ai/mcp` — Remote Streamable HTTP MCP 接口与 OAuth 2.0 授权服务（`/.well-known/oauth-authorization-server`、`/oauth/authorize`、`/oauth/token`、`/oauth/revoke`）。
-- `https://viralkey.ai/mcp/authorize/{request_id}` — 浏览器授权确认页（复用已有官网登录态）。
-- `https://assets.viralkey.ai` / `https://cdn.viralkey.ai` — `get_asset` 返回的签名媒体交付域名。
-- 本插件不安装任何本地二进制程序、Shell Hook 或后台常驻进程。
-
-## 常见使用示例
-
-- “列出 Viralkey 可用的图片和视频模型，推荐一个适合产品宣传片的模型。”
-- “先帮我估价，再用 Viralkey 生成一张 16:9 的产品展示图。”
-- “查看我最近的 Viralkey 生成记录并拿到成品素材链接。”
-
-## 隐私、条款与支持
-
-- **官网**：https://viralkey.ai
-- **隐私政策**：https://viralkey.ai/privacy
-- **服务条款**：https://viralkey.ai/terms
-- **技术支持**：support@viralkey.ai
-- **运营主体**：Sparkling Lake Technologies LLC
-- **开源协议**：[MIT](./LICENSE)
+[MIT](./LICENSE) — Sparkling Lake Technologies LLC.

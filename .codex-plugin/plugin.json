@@ -1,0 +1,23 @@
+{
+  "name": "viralkey",
+  "version": "1.1.0",
+  "description": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
+  "author": {
+    "name": "Viralkey",
+    "email": "support@viralkey.ai",
+    "url": "https://viralkey.ai"
+  },
+  "homepage": "https://viralkey.ai",
+  "repository": "https://github.com/viralkey-ai/viralkey-plugin",
+  "license": "MIT",
+  "skills": "skills",
+  "mcpServers": "mcp.json",
+  "defaultPrompts": [
+    "List available Viralkey image and video models and estimate a 16:9 product hero video.",
+    "Use Viralkey to create a green-screen brand meme video about manual spreadsheet work.",
+    "Use Viralkey to turn my song into a 16:9 cyberpunk music video.",
+    "Analyze my product website with Viralkey and plan a 9:16 launch commercial.",
+    "Use Viralkey to turn my product UI screen recording into a 9:16 hook+demo video.",
+    "Generate studio product photography from my product photo using Viralkey."
+  ]
+}

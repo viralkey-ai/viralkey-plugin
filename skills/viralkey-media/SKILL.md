@@ -1,26 +1,37 @@
 ---
+version: 1.1.0
 name: viralkey-media
-description: Generate or edit images and videos using the user's connected Viralkey account, existing credits and available models. Use when the user selects Viralkey for media generation or wants to inspect its models, costs or generation results.
+description: >
+  Generate or edit images and videos directly with Viralkey's live model catalog via Remote MCP or Viralkey CLI.
+  Use when: "generate an image", "make a video", "animate photo", "list Viralkey models", "estimate credits".
+  NOT for: MVs (viralkey-music-mv), ads (viralkey-marketing), memes (viralkey-meme), hook+demo, product shoots, covers, or remixes.
+argument-hint: "[prompt] [--model <name>] [--image|--video <path-or-asset-id>]"
 ---
 
 <!-- @generated AI-assisted -->
-# Viralkey media
+# Viralkey Media
 
-Use the connected Viralkey MCP tools after the user completes a single authorization in the browser. If authentication has expired, ask the user to reconnect through their client's MCP settings. If a service is unavailable, report that instead of requesting more permissions. Do not install an unrelated provider, copy browser cookies, read stored tokens, or treat this skill as authorization to spend credits.
+Direct image and video generation using the user's connected Viralkey account, live model schemas, and credit wallet.
 
-## Choose and prepare
+## Step 0 — Auth & Transport
+- **Remote MCP (`https://mcp.viralkey.ai/mcp`)**: Use connected tools after a single browser OAuth (`viralkey:mcp`). Never copy browser cookies, read stored tokens, or treat this skill as authorization to spend credits.
+- **Viralkey CLI (`viralkey` / `vk`, optional for local files & shell pipelines)**: If `viralkey` is installed, verify `viralkey account status` (ask user to run `viralkey auth login` if expired).
 
-- Honor the user's model and output intent. Call `list_models`, then `get_model_schema` for the chosen model. Read its actual modes, fields, resolution casing and reference constraints; model availability and prices are not fixed in this skill.
-- If the user has not selected a model, choose an eligible model that fits the requested workflow and state the choice briefly. Do not silently replace an explicitly selected model.
-- References currently require asset IDs already uploaded to the same Viralkey account. This remote server cannot read local files and has no upload tool. Ask the user to upload a local reference through Viralkey first; do not pretend that a local path, arbitrary URL or base64 is an asset ID.
+## Step 1 — Discover Live Schema (Never Hardcode Models or Prices)
+1. Call `list_models` (or `viralkey model list --json`), then `get_model_schema` (or `viralkey model get <model> --json`) for the chosen model.
+2. Honor the user's selected model and output intent. Read actual modes, resolution casing, duration limits, and reference constraints from the live schema.
+3. For local reference media:
+   - CLI: pass `--image ./file.png` directly (auto-uploads) or run `viralkey upload create <path>`.
+   - Remote MCP: use `create_upload_url` → HTTP PUT (never send OAuth Bearer to storage) → `finalize_upload`, or ask the user to upload on `viralkey.ai` and pass the returned `asset_id`. Never treat a local path or arbitrary URL as an `asset_id`.
 
-## Estimate, generate and recover
+## Step 2 — Estimate, Submit & Poll
+1. Call `get_account` when needed, then `estimate_generation` (or `viralkey generate cost`) with complete inputs. Report the chosen model and credit estimate.
+2. Submit with the returned `revision` and one UUID `request_id`:
+   - MCP: `generate_image` or `generate_video` → poll `get_generation` respecting `poll_after_seconds` → `get_asset`.
+   - CLI: `viralkey generate create <model> --mode <mode> --prompt "..." [--image <path-or-id>] --wait --json`.
+3. If the server rejects a stale `revision`, re-estimate and report the new cost before submitting.
 
-1. Use `get_account` to check credits when needed. Call `estimate_generation` with the complete model request. It returns the current credit cost and a `revision` without creating a task or reserving credits.
-2. Report the selected model and estimated cost. For the user's requested generation, send the same complete media inputs to `generate_image` or `generate_video`, adding the returned `revision` and one UUID `request_id`. Normal Viralkey account billing applies; the estimate is not a saved or locked-price ticket. If the server rejects changed settings or pricing, estimate again and report the new cost before submitting.
-3. Keep the complete request, `request_id` and returned `run_id`. Poll `get_generation` with `{ "id": "<run_id>" }` using its suggested interval and a bounded wait. Use `list_generations` to find existing model runs after reconnecting.
-4. Use `get_asset` for media metadata and usable delivery links. Show the real result and, if requested, save it using the client's permitted file tools without overwriting an existing file. Never send the MCP OAuth bearer token to a returned media URL.
-
-A timeout, disconnect or `submission_unknown` is not a failed generation: query the existing run or replay the identical request with the same `request_id`. Do not invent a new ID to retry unknown acceptance. When media is ready but settlement is pending, deliver the existing result and explain the pending credit state; do not regenerate. Changed content or an explicit request for another output is a new generation.
-
-Insufficient credits or an unavailable model requires a user decision, not automatic purchase, repeated attempts, or silent model switching. Surface a useful short error and keep recoverable task identities. Never claim delivery, a refund or final charges until the server reports them.
+## Step 3 — Delivery & Recovery Rules
+- Match the user's language; keep technical flags English. Show real delivery URLs cleanly without raw JSON dumps.
+- On timeout, disconnect, or `submission_unknown`, query `get_generation` / `list_generations` or replay the **exact same `request_id` and inputs**. Never invent a new UUID to retry an unknown submission.
+- Never attach the MCP OAuth Bearer token to media delivery URLs (`assets.viralkey.ai` / `cdn.viralkey.ai`). Never purchase credits or alter subscriptions.

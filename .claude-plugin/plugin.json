@@ -1,7 +1,7 @@
 {
   "name": "viralkey",
-  "version": "1.0.1",
-  "description": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
+  "version": "1.1.0",
+  "description": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
   "author": {
     "name": "Viralkey",
     "email": "support@viralkey.ai",
@@ -14,6 +14,9 @@
     "viralkey",
     "ai-image",
     "ai-video",
+    "music-mv",
+    "marketing",
+    "meme",
     "media-generation",
     "mcp"
   ],

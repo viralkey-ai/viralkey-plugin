@@ -1,10 +1,10 @@
 {
   "name": "viralkey",
-  "version": "1.0.1",
-  "description": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
+  "version": "1.1.0",
+  "description": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
   "description_i18n": {
-    "en": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
-    "zh-CN": "通过 Remote MCP 连接 Viralkey 账号、模型目录与积分钱包，支持 AI 图片/视频估价、生成与素材获取。"
+    "en": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
+    "zh-CN": "通过 Remote MCP 与可选 Viralkey CLI 连接 Viralkey 账号、模型目录与云端工作室，支持生图生视频、音乐 MV、营销广告、梗图短视频、Hook+Demo、商品摄影、封面与视频复刻。"
   },
   "author": {
     "name": "Viralkey",
@@ -18,6 +18,9 @@
     "viralkey",
     "ai-image",
     "ai-video",
+    "music-mv",
+    "marketing",
+    "meme",
     "media-generation",
     "mcp"
   ],

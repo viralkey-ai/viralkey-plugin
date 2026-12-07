@@ -8,8 +8,19 @@
     {
       "name": "viralkey",
       "source": "./",
-      "description": "Generate and edit AI images and videos using your connected Viralkey account, model catalog, and credit wallet via Remote MCP.",
-      "version": "1.0.1"
+      "description": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
+      "version": "1.1.0",
+      "skills": [
+        "./skills/viralkey-media",
+        "./skills/viralkey-music-mv",
+        "./skills/viralkey-marketing",
+        "./skills/viralkey-meme",
+        "./skills/viralkey-hook-demo",
+        "./skills/viralkey-product-shoot",
+        "./skills/viralkey-video-cover",
+        "./skills/viralkey-video-remix",
+        "./skills/viralkey-social-growth"
+      ]
     }
   ]
 }
