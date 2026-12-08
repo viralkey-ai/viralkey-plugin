@@ -25,7 +25,7 @@ All creative prompt recipes, brand/ad templates, reference video analysis prompt
 
 - **Direct Model Primitives**: `list_models`, `get_model_schema`, `get_account`, `estimate_generation`, `generate_image`, `generate_video`, `get_generation`, `list_generations`, `get_asset`
 - **Direct Storage Upload**: `create_upload_url`, `finalize_upload` (short-lived signed PUT; no binary base64 over JSON-RPC, never sends OAuth Bearer to storage)
-- **Hybrid Cloud Analysis, Characters & Black-Box Shorts Production**: `list_influencers`, `analyze_video`, `get_video_analysis`, `generate_shorts_asset`, `generate_shorts_take`, `generate_speech`, `generate_music`, `list_audio_presets`
+- **Hybrid Cloud Analysis, Characters, Alignment & Black-Box Shorts Production**: `list_influencers`, `analyze_video`, `get_video_analysis`, `generate_shorts_asset`, `generate_shorts_take`, `align_shorts_takes`, `get_shorts_alignment`, `generate_speech`, `generate_music`, `list_audio_presets`
 - **Black-Box Studio Tools & Brands**: `list_studio_tools`, `get_studio_tool_schema`, `run_studio_tool`, `get_studio_tool_run`, `list_brands`, `analyze_brand`, `list_competitors`
 - **Cloud Studio Workflows**: `list_workflows`, `start_workflow`, `get_workflow`, `reply_workflow`
 - **Slash Prompts**: `/generate`, `/shorts`, `/music-mv`, `/marketing-ad`, `/meme-video`, `/hook-demo`, `/product-shoot`, `/video-cover`, `/video-remix`

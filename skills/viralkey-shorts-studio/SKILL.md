@@ -14,9 +14,9 @@ argument-hint: "[topic or reference clip] [--influencer <name>] [--own-recording
 Combine **Viralkey Cloud** (black-box reference video analysis, owned AI influencers, server-compiled still/take generation, speech, and commercial-safe BGM) with your **local LLM + Chromium/Playwright + FFmpeg** for instant, pixel-accurate motion design and unlimited local CSS/HTML polish loops.
 
 ## Step 0 — Pick Execution Lane
-1. **Hybrid Local Render (Recommended when local shell + Chrome/Playwright + FFmpeg are available)**:
-   - Run all analysis and AI media generation through Viralkey Remote MCP (`https://mcp.viralkey.ai/mcp`) so identity consistency, room geometry, dry close-miked speech, and prompt craft stay server-compiled.
-   - Run word alignment, HTML/CSS/JS kinetic motion graphics, visual screenshot QA, and `-14 LUFS` FFmpeg audio mastering locally (`references/local-render.md`).
+1. **Hybrid Local Render (Recommended when local shell + built-in browser/Chrome + FFmpeg are available)**:
+   - Run all analysis, AI media generation, and word-level alignment through Viralkey Remote MCP (`https://mcp.viralkey.ai/mcp`) — **never require users to install local Whisper**.
+   - Run HTML/CSS/JS kinetic motion graphics, built-in browser visual screenshot QA, and FFmpeg final audio muxing locally (`references/local-render.md`).
 2. **Headless Cloud Fallback (No local browser/FFmpeg)**:
    - Upload local assets via `create_upload_url` → HTTP PUT (no OAuth Bearer) → `finalize_upload`, then call `start_workflow(mode="shorts-studio", brief=..., brand_id=..., asset_ids=..., request_id=<uuid>)` and poll `get_workflow` / `reply_workflow`.
 
@@ -39,13 +39,13 @@ Never hand-write raw multi-shot video/image prompts or bypass Viralkey's server-
    - **Budget discipline**: Generate each take once at target resolution (`1080p` default, `720p` when budget-capped). Replace a single take at most once only for hard defects (wrong likeness, missing words, malformed hands); never waste paid retries on subjective taste.
    - **Never fabricate fake UI**: Real apps and dashboards must come from real user screenshots/recordings or clean local HTML/CSS diagrams.
 
-## Step 3 — Local Alignment, HTML/Chrome Visual QA & Final Master
-Download finished Viralkey asset URLs locally (**never attach the MCP OAuth Bearer token to CDN/storage hosts**), then follow `references/local-render.md` end to end:
-1. Extract and normalize continuous voice track (`-14 LUFS`) and compute word-level timestamps locally.
-2. Author a deterministic `window.seek(t)` HTML/CSS/JS composition (`1080x1920`, `24` or `30fps`) with real editorial layout variety (split-screen, letterbox step selector, white spotlight cards, dark-bezel proof window + presenter PiP, smash-cut outro) and word-highlighted captions respecting `9:16` safe margins.
-3. **Mandatory Local Visual QA**: Render `8-12` keyframe screenshots via local Chromium/Playwright, inspect every beat for text clipping, face/caption collisions, contrast, and aspect ratios, and polish CSS/HTML locally until spotless before encoding.
-4. Capture frames + mix `-14 LUFS` voice, sidechain-ducked BGM (`0.14-0.22`), and sparse beat-snapped SFX in FFmpeg; verify zero black frames and integrated loudness before delivering the final MP4 with title, caption, and hashtags.
+## Step 3 — Cloud Word Alignment (`align_shorts_takes`) & Local HTML/Browser Master
+1. **Cloud alignment (zero local Whisper)**: Call Viralkey Cloud `align_shorts_takes(takes=[{id, asset_id, dialogue}], cues=[{beat, take_id, phrase}], language=..., fps=24|30, outro_sec=..., request_id=<uuid>)` (poll `get_shorts_alignment` if `status == "running"`).
+   - Inspect `findings[]`: if a generated take dropped words (`line_not_located`), replace **only that take** once via `generate_shorts_take` and re-run `align_shorts_takes`.
+   - Download the returned `-14 LUFS` `voice_master_url`, trimmed silent `takes[].picture_url`, and BGM locally (**never attach the MCP OAuth Bearer token to CDN/storage hosts**).
+2. Follow `references/local-render.md` to build a deterministic `window.seek(t)` + `?t=<sec>` HTML/CSS/JS stage (`1080x1920`, `24` or `30fps`) driven directly by `align_shorts_takes`'s exact `words[]`, `captions[]`, and `cues[]`.
+3. **Mandatory Local Visual QA**: Preview `8-12` key timestamps via your built-in browser (`http://127.0.0.1:<port>/stage.html?t=<sec>`) or headless Chrome contact sheet, fix every layout/contrast/safe-zone defect locally until spotless, then capture frames + mix audio via FFmpeg.
 
 ## Recovery & Billing Guardrails
-- On timeout, disconnect, or `submission_unknown`, query `get_generation` / `get_video_analysis` or replay the **exact same `request_id` and inputs**. Never mint a new UUID to retry an unknown paid submission.
+- On timeout, disconnect, or `submission_unknown`, query `get_generation` / `get_video_analysis` / `get_shorts_alignment` or replay the **exact same `request_id` and inputs**. Never mint a new UUID to retry an unknown paid submission.
 - Never purchase credits, alter subscriptions, or attach OAuth tokens to media delivery URLs.

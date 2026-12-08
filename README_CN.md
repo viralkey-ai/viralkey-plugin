@@ -25,7 +25,7 @@
 
 - **底层模型原语（9 个）**：`list_models`、`get_model_schema`、`get_account`、`estimate_generation`、`generate_image`、`generate_video`、`get_generation`、`list_generations`、`get_asset`
 - **本地文件直传（2 个）**：`create_upload_url`、`finalize_upload`（短期签名 PUT 直传存储，不走 JSON-RPC base64，绝不向存储域名透传 OAuth Bearer）
-- **云端黑盒分析、角色目录与 Shorts 出料（8 个）**：`list_influencers`、`analyze_video`、`get_video_analysis`、`generate_shorts_asset`、`generate_shorts_take`、`generate_speech`、`generate_music`、`list_audio_presets`
+- **云端黑盒分析、角色目录、词级对齐与 Shorts 出料（10 个）**：`list_influencers`、`analyze_video`、`get_video_analysis`、`generate_shorts_asset`、`generate_shorts_take`、`align_shorts_takes`、`get_shorts_alignment`、`generate_speech`、`generate_music`、`list_audio_presets`
 - **黑盒增强工具与品牌（7 个）**：`list_studio_tools`、`get_studio_tool_schema`、`run_studio_tool`、`get_studio_tool_run`、`list_brands`、`analyze_brand`、`list_competitors`
 - **云端工作室工作流（4 个）**：`list_workflows`、`start_workflow`、`get_workflow`、`reply_workflow`
 - **斜杠快捷入口（9 个）**：`/generate`、`/shorts`、`/music-mv`、`/marketing-ad`、`/meme-video`、`/hook-demo`、`/product-shoot`、`/video-cover`、`/video-remix`

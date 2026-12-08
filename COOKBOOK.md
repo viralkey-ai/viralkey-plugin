@@ -80,7 +80,9 @@ viralkey tool run album_cover --brief "Minimalist analog jazz vinyl sleeve" --wa
    -> poll get_generation -> room_asset_id
 5. generate_shorts_take(kind="talking_head", influencer_id=<id>, room_asset_id=<room_id>, shot_size="medium", dialogue="...", seconds=5, request_id=<uuid>)
    -> poll get_generation -> clean dry talking-head take URL (server-compiled prompt, never exposed)
-6. list_audio_presets(q="upbeat") -> pick commercial-safe BGM URL (zero credits)
-7. Local Chromium/Playwright + FFmpeg (skills/viralkey-shorts-studio/references/local-render.md)
-   -> Whisper word alignment -> deterministic window.seek(t) HTML motion/captions -> visual QA sheet -> -14 LUFS ducked MP4
+6. align_shorts_takes(takes=[{id:"take_01", asset_id:<take_id>, dialogue:"..."}], cues=[{beat:"reveal", take_id:"take_01", phrase:"..."}], fps=24, request_id=<uuid>)
+   -> cloud word-level Whisper alignment + -14 LUFS voice_master_url + trimmed silent takes + words[]/captions[]/cues[] (zero local Whisper!)
+7. list_audio_presets(q="upbeat") -> pick commercial-safe BGM URL (zero credits)
+8. Local Built-in Browser + FFmpeg (skills/viralkey-shorts-studio/references/local-render.md)
+   -> deterministic window.seek(t) + ?t=<sec> HTML motion/captions -> built-in browser visual QA -> -14 LUFS ducked MP4
 ```
