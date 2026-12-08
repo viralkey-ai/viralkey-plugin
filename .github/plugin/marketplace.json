@@ -4,8 +4,8 @@
     {
       "name": "viralkey",
       "source": "./",
-      "description": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
-      "version": "1.1.0",
+      "description": "Generate images, videos, Shorts Studio reels, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
+      "version": "1.2.0",
       "author": {
         "name": "Viralkey",
         "url": "https://viralkey.ai"

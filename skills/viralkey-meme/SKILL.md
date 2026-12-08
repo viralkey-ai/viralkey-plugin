@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-meme
 description: >
   Create brand meme posts, green-screen meme vertical videos, logo-tracked memes, and copyright-safe static meme cards via Viralkey.

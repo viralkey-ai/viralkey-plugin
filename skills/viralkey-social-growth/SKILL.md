@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-social-growth
 description: >
   Create 4-6 slide vertical story carousels (product-slideshow) or 9:16 founder commentary clips (founder-react) via Viralkey.

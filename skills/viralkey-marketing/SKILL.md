@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-marketing
 description: >
   Analyze a brand or product website and produce multi-shot commercial video ads via Viralkey Marketing Studio.

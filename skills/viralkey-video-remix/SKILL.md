@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-video-remix
 description: >
   Remake a reference video (upload or TikTok/IG/YouTube/Douyin/XHS link) or produce a multi-scene original spokesperson or short-drama video via Viralkey.
