@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-video-cover
 description: >
   Create truthful, click-worthy covers and thumbnails for TikTok, Reels, Shorts, and YouTube matching the target video via Viralkey.

@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-music-mv
 description: >
   Plan and produce a full music video (MV) for an existing song or a newly generated track via Viralkey's cloud Music MV studio.

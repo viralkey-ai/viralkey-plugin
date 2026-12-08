@@ -1,10 +1,10 @@
 {
   "name": "viralkey",
-  "version": "1.1.0",
-  "description": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
+  "version": "1.2.0",
+  "description": "Generate images, videos, Shorts Studio reels, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
   "description_i18n": {
-    "en": "Generate images, videos, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
-    "zh-CN": "通过 Remote MCP 与可选 Viralkey CLI 连接 Viralkey 账号、模型目录与云端工作室，支持生图生视频、音乐 MV、营销广告、梗图短视频、Hook+Demo、商品摄影、封面与视频复刻。"
+    "en": "Generate images, videos, Shorts Studio reels, music MVs, brand ads, memes, hook+UI demos, product photography, covers, and remixes via Viralkey Remote MCP and optional Viralkey CLI.",
+    "zh-CN": "通过 Remote MCP 与可选 Viralkey CLI 连接 Viralkey 账号、云端黑盒分析/素材生产与工作室，支持 Shorts Studio 口播短视频（云端出料+本地HTML渲染）、生图生视频、音乐 MV、营销广告、梗图短视频、Hook+Demo、商品摄影、封面与视频复刻。"
   },
   "author": {
     "name": "Viralkey",

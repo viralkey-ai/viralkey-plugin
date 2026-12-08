@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-media
 description: >
   Generate or edit images and videos directly with Viralkey's live model catalog via Remote MCP or Viralkey CLI.

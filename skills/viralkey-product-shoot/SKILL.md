@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-product-shoot
 description: >
   Generate commercial product photography (studio, lifestyle, banner, carousel, try-on) from product photos via Viralkey's backend prompt-enhanced studio.

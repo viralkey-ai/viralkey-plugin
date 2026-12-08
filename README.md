@@ -4,13 +4,14 @@ Official AI Agent plugin and thin-shell skills for [Viralkey](https://viralkey.a
 
 Compatible with **Cursor**, **Google Antigravity**, **GitHub Copilot**, **ZCode**, **Claude Code**, **OpenAI Codex**, **Claude**, and **ChatGPT**.
 
-## Included Skills (9 Thin Routing Skills)
+## Included Skills (10 Thin Routing Skills)
 
-All creative prompt recipes, brand/ad templates, and multi-stage studio workflows remain securely on Viralkey's backend. These open-source skills strictly handle intent routing, input collection, CLI/MCP invocation, and billing idempotency.
+All creative prompt recipes, brand/ad templates, reference video analysis prompts, and multi-stage studio workflows remain securely on Viralkey's backend. These open-source skills strictly handle intent routing, input collection, CLI/MCP invocation, local HTML/Chromium rendering (for Shorts Studio), and billing idempotency.
 
 | Skill | Use For | Execution Mode |
 |---|---|---|
 | [`viralkey-media`](./skills/viralkey-media/SKILL.md) | Direct image & video generation across Viralkey's live model catalog | Remote MCP / CLI (`generate`) |
+| [`viralkey-shorts-studio`](./skills/viralkey-shorts-studio/SKILL.md) | Presenter-led `9:16` Reels/TikTok/Shorts with owned AI influencers or own recordings | Hybrid Cloud Black-Box Analysis & Media + Local HTML/Chrome/FFmpeg Render (or Cloud `shorts-studio`) |
 | [`viralkey-music-mv`](./skills/viralkey-music-mv/SKILL.md) | Full music videos (MV) from an uploaded song or newly generated track | Cloud Studio (`mode: music`) |
 | [`viralkey-marketing`](./skills/viralkey-marketing/SKILL.md) | Website brand analysis + multi-shot commercial video ads | Brand API + Cloud Studio (`mode: marketing`) |
 | [`viralkey-meme`](./skills/viralkey-meme/SKILL.md) | Brand-native green-screen meme vertical videos & static meme cards | Cloud Studio (`mode: meme-post`) |
@@ -24,9 +25,10 @@ All creative prompt recipes, brand/ad templates, and multi-stage studio workflow
 
 - **Direct Model Primitives**: `list_models`, `get_model_schema`, `get_account`, `estimate_generation`, `generate_image`, `generate_video`, `get_generation`, `list_generations`, `get_asset`
 - **Direct Storage Upload**: `create_upload_url`, `finalize_upload` (short-lived signed PUT; no binary base64 over JSON-RPC, never sends OAuth Bearer to storage)
+- **Hybrid Cloud Analysis, Characters, Alignment & Black-Box Shorts Production**: `list_influencers`, `analyze_video`, `get_video_analysis`, `generate_shorts_asset`, `generate_shorts_take`, `align_shorts_takes`, `get_shorts_alignment`, `generate_speech`, `generate_music`, `list_audio_presets`
 - **Black-Box Studio Tools & Brands**: `list_studio_tools`, `get_studio_tool_schema`, `run_studio_tool`, `get_studio_tool_run`, `list_brands`, `analyze_brand`, `list_competitors`
 - **Cloud Studio Workflows**: `list_workflows`, `start_workflow`, `get_workflow`, `reply_workflow`
-- **Slash Prompts**: `/generate`, `/music-mv`, `/marketing-ad`, `/meme-video`, `/hook-demo`, `/product-shoot`, `/video-cover`, `/video-remix`
+- **Slash Prompts**: `/generate`, `/shorts`, `/music-mv`, `/marketing-ad`, `/meme-video`, `/hook-demo`, `/product-shoot`, `/video-cover`, `/video-remix`
 
 ## Install
 

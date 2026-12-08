@@ -13,5 +13,6 @@ Open-source thin routing skills and MCP manifests for [Viralkey](https://viralke
 Skills pass explicit IDs (`brand_id`, `asset_id`, `workflow_run_id`), never implicit state:
 
 1. `analyze_brand` (`viralkey brand analyze --url <url>`) → returns `brand_id` (+ `list_competitors` / `viralkey brand competitors <brand_id>`).
-2. `create_upload_url` → HTTP PUT (no OAuth Bearer) → `finalize_upload` (`viralkey upload create <file>`) → returns `asset_id`.
-3. Consume `brand_id` + `asset_id` in `viralkey-marketing`, `viralkey-hook-demo`, `viralkey-meme`, `viralkey-product-shoot`, `viralkey-video-cover`, `viralkey-music-mv`, `viralkey-video-remix`, or `viralkey-social-growth`.
+2. `list_influencers` → returns owned `influencer_id` (portrait, multi-view sheet, voice sample).
+3. `create_upload_url` → HTTP PUT (no OAuth Bearer) → `finalize_upload` (`viralkey upload create <file>`) → returns `asset_id` (+ `analyze_video` for structured reference teardown).
+4. Consume `brand_id` + `influencer_id` + `asset_id` in `viralkey-shorts-studio` (hybrid cloud black-box `generate_shorts_asset`/`generate_shorts_take` + local HTML/Chromium/FFmpeg render), `viralkey-marketing`, `viralkey-hook-demo`, `viralkey-meme`, `viralkey-product-shoot`, `viralkey-video-cover`, `viralkey-music-mv`, `viralkey-video-remix`, or `viralkey-social-growth`.

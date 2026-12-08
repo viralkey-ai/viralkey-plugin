@@ -1,5 +1,5 @@
 ---
-version: 1.1.0
+version: 1.2.0
 name: viralkey-hook-demo
 description: >
   Compose vertical 9:16 hook-plus-demo software and product videos pairing an attention hook with real owned UI recordings or screenshots via Viralkey.

@@ -66,3 +66,23 @@ viralkey tool get album_cover
 # Run and block until text or media output is ready
 viralkey tool run album_cover --brief "Minimalist analog jazz vinyl sleeve" --wait
 ```
+
+## 5. Hybrid Shorts Studio: Cloud Analysis & Black-Box Media + Local HTML/Chromium Render (MCP)
+
+```text
+1. list_influencers(query="eslint")
+   -> returns owned influencer_id, portrait_url, reference_url, voice_url
+2. create_upload_url + HTTP PUT (no Bearer) + finalize_upload
+   -> upload reference clip ./ref.mp4 -> asset_id
+3. analyze_video(asset_id=<ref_asset_id>, language="en", request_id=<uuid>)
+   -> returns measured shot cuts, keyframes, transcript, chapters, pacing (zero prompt leakage)
+4. generate_shorts_asset(kind="studio_room", room_geometry="studio_editing", pose="seated", request_id=<uuid>)
+   -> poll get_generation -> room_asset_id
+5. generate_shorts_take(kind="talking_head", influencer_id=<id>, room_asset_id=<room_id>, shot_size="medium", dialogue="...", seconds=5, request_id=<uuid>)
+   -> poll get_generation -> clean dry talking-head take URL (server-compiled prompt, never exposed)
+6. align_shorts_takes(takes=[{id:"take_01", asset_id:<take_id>, dialogue:"..."}], cues=[{beat:"reveal", take_id:"take_01", phrase:"..."}], fps=24, request_id=<uuid>)
+   -> cloud word-level Whisper alignment + -14 LUFS voice_master_url + trimmed silent takes + words[]/captions[]/cues[] (zero local Whisper!)
+7. list_audio_presets(q="upbeat") -> pick commercial-safe BGM URL (zero credits)
+8. Local Built-in Browser + FFmpeg (skills/viralkey-shorts-studio/references/local-render.md)
+   -> deterministic window.seek(t) + ?t=<sec> HTML motion/captions -> built-in browser visual QA -> -14 LUFS ducked MP4
+```

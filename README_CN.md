@@ -4,13 +4,14 @@
 
 一套配置兼容 **Cursor**、**Google Antigravity**、**GitHub Copilot**、**ZCode**、**Claude Code**、**OpenAI Codex**、**Claude** 与 **ChatGPT**。
 
-## 包含的 9 个薄壳场景技能（零提示词暴露）
+## 包含的 10 个薄壳场景技能（零提示词暴露）
 
-所有核心创作提示词、品牌/广告模板与多步工作流均严格保留在 Viralkey 服务端黑盒执行；开源技能只负责意图分诊、槽位收集、CLI/MCP 调用与财务幂等恢复。
+所有核心创作提示词、视频分析提示词、品牌/广告模板与多步工作流均严格保留在 Viralkey 服务端黑盒执行；开源技能只负责意图分诊、槽位收集、CLI/MCP 调用、本地 HTML/Chromium 渲染编排（Shorts Studio 混合模式）与财务幂等恢复。
 
 | 技能 | 适用场景 | 后端黑盒通道 |
 |---|---|---|
 | [`viralkey-media`](./skills/viralkey-media/SKILL.md) | 通用生图 / 生视频（动态查模型与实时估价） | Remote MCP / CLI (`generate`) |
+| [`viralkey-shorts-studio`](./skills/viralkey-shorts-studio/SKILL.md) | 9:16 口播短视频（AI 网红/自带素材 + 参考拆解 + 本地 HTML 动效字幕精调） | 云端黑盒分析与编导出料 + 本地 Chromium/FFmpeg 渲染（或云端 `shorts-studio`） |
 | [`viralkey-music-mv`](./skills/viralkey-music-mv/SKILL.md) | 音乐与完整 MV 制作（已有音频或生成新歌） | 云端工作室 (`mode: music`) |
 | [`viralkey-marketing`](./skills/viralkey-marketing/SKILL.md) | 品牌官网分析 + 多镜头商业广告片 | Brand API + 云端工作室 (`mode: marketing`) |
 | [`viralkey-meme`](./skills/viralkey-meme/SKILL.md) | 品牌痛点绿幕梗图短视频与静态梗图卡 | 云端工作室 (`mode: meme-post`) |
@@ -24,9 +25,10 @@
 
 - **底层模型原语（9 个）**：`list_models`、`get_model_schema`、`get_account`、`estimate_generation`、`generate_image`、`generate_video`、`get_generation`、`list_generations`、`get_asset`
 - **本地文件直传（2 个）**：`create_upload_url`、`finalize_upload`（短期签名 PUT 直传存储，不走 JSON-RPC base64，绝不向存储域名透传 OAuth Bearer）
+- **云端黑盒分析、角色目录、词级对齐与 Shorts 出料（10 个）**：`list_influencers`、`analyze_video`、`get_video_analysis`、`generate_shorts_asset`、`generate_shorts_take`、`align_shorts_takes`、`get_shorts_alignment`、`generate_speech`、`generate_music`、`list_audio_presets`
 - **黑盒增强工具与品牌（7 个）**：`list_studio_tools`、`get_studio_tool_schema`、`run_studio_tool`、`get_studio_tool_run`、`list_brands`、`analyze_brand`、`list_competitors`
 - **云端工作室工作流（4 个）**：`list_workflows`、`start_workflow`、`get_workflow`、`reply_workflow`
-- **斜杠快捷入口（8 个）**：`/generate`、`/music-mv`、`/marketing-ad`、`/meme-video`、`/hook-demo`、`/product-shoot`、`/video-cover`、`/video-remix`
+- **斜杠快捷入口（9 个）**：`/generate`、`/shorts`、`/music-mv`、`/marketing-ad`、`/meme-video`、`/hook-demo`、`/product-shoot`、`/video-cover`、`/video-remix`
 
 ## 安装方式
 
